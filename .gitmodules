@@ -1,0 +1,3 @@
+[submodule "lib/Csound"]
+	path = lib/Csound
+	url = https://github.com/csound/csound.git
