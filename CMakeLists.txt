@@ -99,6 +99,8 @@ function(_testbench_csound_setup_imported_target source_dir generated_header_dir
     add_dependencies(Csound::Csound testbench_csound_external)
 endfunction()
 
+testbench_set_model_namespace(csound_model)
+
 add_library(csound_model INTERFACE)
 target_include_directories(csound_model INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}
