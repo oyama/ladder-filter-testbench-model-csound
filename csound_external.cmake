@@ -167,6 +167,10 @@ function(testbench_configure_csound_external namespace_target api_version)
         BUILD_COMMAND ${CMAKE_COMMAND} --build <BINARY_DIR> --target ${_csound_layout_BUILD_TARGET}
         INSTALL_COMMAND ${_csound_stage_commands}
         BUILD_BYPRODUCTS ${_csound_layout_BYPRODUCTS}
+        LOG_CONFIGURE ON
+        LOG_BUILD ON
+        LOG_INSTALL ON
+        LOG_OUTPUT_ON_FAILURE ON
     )
 
     _testbench_csound_setup_imported_target(
