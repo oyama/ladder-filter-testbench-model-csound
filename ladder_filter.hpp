@@ -128,6 +128,9 @@ private:
     }
 
     void create_engine() {
+        // This wrapper only uses the built-in moogladder opcode, so disable
+        // external plugin directory scanning to avoid stage-layout warnings.
+        csoundSetOpcodedir("");
         csound_.reset(csoundCreate(nullptr));
         if (csound_ == nullptr) {
             throw std::runtime_error("csoundCreate failed");
