@@ -41,7 +41,7 @@ inline constexpr const char* ORCHESTRA_TEMPLATE =
     "endin\n";
 
 class LadderFilter {
-public:
+   public:
 #ifndef CSOUND_MOOGLADDER_INPUT_DRIVE
 // Match the external testbench signal scale to the opcode's tanh knee.
 #define CSOUND_MOOGLADDER_INPUT_DRIVE (1.22070315f / (2.0f * 0.026f))
@@ -49,8 +49,7 @@ public:
     static constexpr float INPUT_DRIVE = static_cast<float>(CSOUND_MOOGLADDER_INPUT_DRIVE);
     static constexpr float OUTPUT_TRIM = 1.0f / INPUT_DRIVE;
 
-    explicit LadderFilter(float sampling_rate)
-        : sampling_rate_(sampling_rate) {
+    explicit LadderFilter(float sampling_rate) : sampling_rate_(sampling_rate) {
         create_engine();
         init_performance();
     }
@@ -85,7 +84,7 @@ public:
         ensure_instrument_started();
 
         MYFLT* spin = csoundGetSpin(csound_.get());
-        spin[0]     = static_cast<MYFLT>(x * INPUT_DRIVE);
+        spin[0] = static_cast<MYFLT>(x * INPUT_DRIVE);
 
         const int status = csoundPerformKsmps(csound_.get());
         if (status != 0) {
@@ -96,7 +95,7 @@ public:
         return static_cast<float>(spout[0]) * OUTPUT_TRIM;
     }
 
-private:
+   private:
     struct CsoundDeleter {
         void operator()(CSOUND* csound) const {
             if (csound != nullptr) {
@@ -105,13 +104,12 @@ private:
         }
     };
 
-    static void discard_messages(CSOUND*, int32_t, const char*) {
-    }
+    static void discard_messages(CSOUND*, int32_t, const char*) {}
 
     float sampling_rate_ = 48000.0f;
-    float cutoff_hz_     = 1000.0f;
-    float resonance_k_   = 0.0f;
-    bool  instrument_started_ = false;
+    float cutoff_hz_ = 1000.0f;
+    float resonance_k_ = 0.0f;
+    bool instrument_started_ = false;
 
     std::unique_ptr<CSOUND, CsoundDeleter> csound_;
 
@@ -223,7 +221,6 @@ private:
     void update_control_channel(const char* name, float value) {
         csoundSetControlChannel(csound_.get(), name, static_cast<MYFLT>(value));
     }
-
 };
 
 }  // namespace csound_model
